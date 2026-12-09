@@ -45,3 +45,7 @@ dependencies {
     compileOnly("net.momirealms:custom-nameplates:3.0.19")
 }
 ```
+
+## Fork SmeltBlock
+
+La version `3.0.45-smeltblock.5` évite une soumission au pool asynchrone quand aucun affichage du joueur n’a changé. Les deux ensembles de notifications sont calculés avant cette garde. Sur Paper 26.4 #57, les 200 mineurs ont reçu les deux affichages alimentés par des gains Jobs, avec un débit de minage équivalent. Les deux profils avec les deux barres passent de 482 à 205 échantillons de 4 ms attribués à CustomNameplates sur ses workers. Le CPU Paper moyen des deux fenêtres passe de 2,06 à 1,99 cœur. Le p95 du tick reste compris entre 14,73 et 15,54 ms sur les quatre fenêtres. [Protocole, fenêtres et I/O](https://github.com/SmeltBlock/SmeltBlock/blob/main/labo/mesures.md#affichages-de-farm-avec-200-mineurs)

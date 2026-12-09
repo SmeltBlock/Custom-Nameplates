@@ -706,6 +706,8 @@ public class PlaceholderManagerImpl implements PlaceholderManager {
                 }
             }
 
+            if (featuresToNotifyUpdates.isEmpty() && relationalFeaturesToNotifyUpdates.isEmpty()) continue;
+
             // Switch to another thread for updating
             plugin.getScheduler().async().execute(() -> {
                 // Async task takes time and the player might have been offline
