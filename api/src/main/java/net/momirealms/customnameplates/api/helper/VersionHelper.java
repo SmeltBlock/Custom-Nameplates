@@ -187,6 +187,10 @@ public class VersionHelper {
         return version >= 260300;
     }
 
+    public static boolean isVersionNewerThan26_4() {
+        return version >= 260400;
+    }
+
     /**
      * Checks if the server version is newer than 1.21.9
      *

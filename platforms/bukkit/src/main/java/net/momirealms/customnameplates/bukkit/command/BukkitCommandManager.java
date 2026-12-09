@@ -18,6 +18,7 @@
 package net.momirealms.customnameplates.bukkit.command;
 
 import net.kyori.adventure.util.Index;
+import net.momirealms.customnameplates.api.helper.VersionHelper;
 import net.momirealms.customnameplates.bukkit.BukkitCustomNameplates;
 import net.momirealms.customnameplates.bukkit.command.feature.*;
 import net.momirealms.customnameplates.common.command.AbstractCommandManager;
@@ -67,7 +68,8 @@ public class BukkitCommandManager extends AbstractCommandManager<CommandSender> 
         this.INDEX = Index.create(CommandFeature::getFeatureID, FEATURES);
         final LegacyPaperCommandManager<CommandSender> manager = (LegacyPaperCommandManager<CommandSender>) getCommandManager();
         manager.settings().set(ManagerSetting.ALLOW_UNSAFE_REGISTRATION, true);
-        if (manager.hasCapability(CloudBukkitCapabilities.NATIVE_BRIGADIER)) {
+        // Cloud 2.0.1 still resolves ArgumentTypeInfos, which Minecraft 26.4 removed.
+        if (!VersionHelper.isVersionNewerThan26_4() && manager.hasCapability(CloudBukkitCapabilities.NATIVE_BRIGADIER)) {
             manager.registerBrigadier();
             manager.brigadierManager().setNativeNumberSuggestions(true);
         } else if (manager.hasCapability(CloudBukkitCapabilities.ASYNCHRONOUS_COMPLETION)) {
