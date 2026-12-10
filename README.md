@@ -45,3 +45,7 @@ dependencies {
     compileOnly("net.momirealms:custom-nameplates:3.0.19")
 }
 ```
+
+## SmeltBlock
+
+Server-specific documentation is maintained in the [private SmeltBlock repository](https://github.com/SmeltBlock/SmeltBlock).
