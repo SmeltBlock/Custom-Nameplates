@@ -1,5 +1,9 @@
 # Custom-Nameplates
 
+## Publication sur SmeltBlock DEV 26.4
+
+Dans `plugins/CustomNameplates/config.yml`, la section `integrations.resource-pack` active `Nexo` et désactive `ItemsAdder` ainsi que `ItemsAdder-old-method`. Le [générateur](backend/src/main/java/net/momirealms/customnameplates/backend/feature/pack/ResourcePackManagerImpl.java) remplace le dossier `plugins/Nexo/pack/external_packs/CustomNameplates` à chaque export. Garder les modèles originaux dans CustomNameplates. Attendre la fin de la copie avant `nexo reload pack`. Vérifier ensuite les polices et les images `nameplates` dans le ZIP distribué par IslandPack, puis les affichages sur un client 26.4.
+
 ![CodeFactor Grade](https://img.shields.io/codefactor/grade/github/Xiao-MoMi/Custom-Nameplates)
 <a href="https://mo-mi.gitbook.io/xiaomomi-plugins/plugin-wiki/customnameplates" alt="GitBook">
 <img src="https://img.shields.io/badge/docs-gitbook-brightgreen" alt="Gitbook"/>
