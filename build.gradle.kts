@@ -8,6 +8,9 @@ val builder : String = builder()
 ext["git_version"] = git
 ext["builder"] = builder
 
+val yamlProperties = listOf("project_version", "config_version").associateWith { property(it) }
+val pluginProperties = properties.filterKeys { it.endsWith("_version") || it == "builder" || it == "lang" }
+
 subprojects {
     apply(plugin = "java")
     apply(plugin = "com.gradleup.shadow")
@@ -18,16 +21,17 @@ subprojects {
 
     tasks.processResources {
         filteringCharset = "UTF-8"
+        inputs.properties(yamlProperties)
 
-        filesMatching(arrayListOf("custom-nameplates.properties")) {
-            expand(rootProject.properties)
+        if (project.path == ":backend") {
+            inputs.property("pluginProperties", pluginProperties)
+            filesMatching("custom-nameplates.properties") {
+                expand(pluginProperties)
+            }
         }
 
         filesMatching(arrayListOf("*.yml", "*/*.yml")) {
-            expand(
-                Pair("project_version", rootProject.properties["project_version"]!!),
-                Pair("config_version", rootProject.properties["config_version"]!!)
-            )
+            expand(yamlProperties)
         }
     }
 }
