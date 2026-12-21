@@ -24,7 +24,6 @@ import java.util.concurrent.Executor;
 public class RedisManager extends AbstractStorage {
 
     private static RedisManager instance;
-    private final static String STREAM = "customnameplate";
     private JedisPool jedisPool;
     private String password;
     private int port;

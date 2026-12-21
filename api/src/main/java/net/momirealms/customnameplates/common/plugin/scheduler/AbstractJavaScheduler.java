@@ -29,11 +29,8 @@ import net.momirealms.customnameplates.api.CustomNameplates;
 import net.momirealms.customnameplates.common.plugin.NameplatesPlugin;
 
 import java.lang.Thread.UncaughtExceptionHandler;
-import java.util.Arrays;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
 
 /**
  * Abstract implementation of {@link SchedulerAdapter} using a {@link ScheduledExecutorService}.
@@ -92,16 +89,6 @@ public abstract class AbstractJavaScheduler<T> implements SchedulerAdapter<T> {
     @Override
     public void shutdownExecutor() {
         this.worker.shutdownNow();
-    }
-
-    private void reportRunningTasks(Predicate<Thread> predicate) {
-        Thread.getAllStackTraces().forEach((thread, stack) -> {
-            if (predicate.test(thread)) {
-                CustomNameplates.getInstance().getPluginLogger().warn("Thread " + thread.getName() + " is blocked, and may be the reason for the slow shutdown!\n" +
-                        Arrays.stream(stack).map(el -> "  " + el).collect(Collectors.joining("\n"))
-                );
-            }
-        });
     }
 
     private static final class WorkerThreadFactory implements ForkJoinPool.ForkJoinWorkerThreadFactory {

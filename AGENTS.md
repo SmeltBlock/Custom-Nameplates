@@ -10,7 +10,7 @@ Sur la branche `main`, applique les [conventions SmeltBlock](https://github.com/
 
 ## Compiler et contrôler les ressources
 
-Lance Gradle avec Java 25 et un JDK 21 disponible pour les modules qui le demandent. Utilise `./gradlew :platforms:bukkit:shadowJar`. Le JAR Bukkit sort dans `target/`. Les compilations Java de ce fork dépendent de `clean`. Pour isoler le comportement incrémental, répète l’assemblage avec `-x clean` dans une copie de travail, en changeant seulement `-Pproject_version` et `-Pconfig_version`.
+Lance Gradle avec Java 25 et un JDK 21 disponible pour les modules qui le demandent. Utilise `bash ./gradlew :platforms:bukkit:shadowJar`. Le JAR Bukkit sort dans `target/`. Les compilations Java de ce fork dépendent de `clean`. Pour isoler le comportement incrémental, répète l’assemblage avec `-x clean` dans une copie de travail, en changeant seulement `-Pproject_version` et `-Pconfig_version`.
 
 Compare [plugin.yml](platforms/bukkit/src/main/resources/plugin.yml) à `project_version`, puis [config.yml](backend/src/main/resources/config.yml) et [custom-nameplates.properties](backend/src/main/resources/custom-nameplates.properties) à `config_version` dans [gradle.properties](gradle.properties). Vérifie aussi le champ `git` avec `git rev-parse --short=8 HEAD`. [CustomNameplatesProperties](api/src/main/java/net/momirealms/customnameplates/common/plugin/CustomNameplatesProperties.java) lit les versions des bibliothèques embarquées dans ce fichier. Le dépôt ne fournit pas de tests Java.
 
